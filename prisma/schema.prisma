@@ -1,0 +1,149 @@
+datasource db {
+  provider = "postgresql"
+
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum AdminRole {
+  USER
+  ADMIN
+  PHARMACIST
+}
+
+enum RequestStatus {
+  NEW
+  IN_PROGRESS
+  DONE
+  CANCELED
+}
+
+enum ProductBadge {
+  Promo
+  Nouveau
+  Bestseller
+}
+
+model User {
+  id           String  @id @default(cuid())
+  email        String  @unique
+  name         String
+  phone        String?
+  role         String  @default("USER")
+  isActive     Boolean @default(true)
+  emailVerified Boolean @default(false)
+  emailVerifiedAt DateTime?
+  passwordHash String?
+  emailVerificationTokenHash String?
+  emailVerificationExpiresAt DateTime?
+  resetPasswordTokenHash String?
+  resetPasswordExpiresAt DateTime?
+  provider     String?
+  providerId   String?
+  clerkUserId  String? @unique
+
+  lastLoginAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  requests    Request[]
+
+  @@map("users")
+}
+
+model Product {
+  id           String        @id @default(cuid())
+  name         String
+  description  String
+  price        Decimal       @db.Decimal(10, 2)
+  image        String
+  category     String
+  inStock      Boolean       @default(true)
+  stock        Int           @default(0)
+  prescription Boolean       @default(false)
+  badge        ProductBadge?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  requestItems RequestItem[]
+
+  @@index([category])
+  @@map("products")
+}
+
+model Article {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  category    String
+  title       String
+  excerpt     String
+  image       String
+  publishedAt DateTime
+  readingTime Int
+  featured    Boolean  @default(false)
+  tags        String[] @default([])
+
+  authorName   String
+  authorRole   String
+  authorAvatar String?
+
+  content   Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category])
+  @@map("articles")
+}
+
+model Video {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  thumbnail   String
+  videoUrl    String?
+  category    String
+  duration    Int?
+  views       Int      @default(0)
+  author      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category])
+  @@map("videos")
+}
+
+model Request {
+  id        String        @id @default(cuid())
+  name      String
+  phone     String
+  note      String?
+  status    RequestStatus @default(NEW)
+  createdAt DateTime      @default(now())
+
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id])
+
+  items RequestItem[]
+
+  @@index([status])
+  @@index([userId])
+  @@map("requests")
+}
+
+model RequestItem {
+  id          String @id @default(cuid())
+  requestId   String
+  productId   String
+  qty         Int
+  unitPrice   Decimal @db.Decimal(10, 2)
+  productName String
+
+  request Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([requestId])
+  @@index([productId])
+  @@map("request_items")
+}
