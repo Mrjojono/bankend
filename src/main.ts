@@ -8,8 +8,10 @@ async function bootstrap() {
 
   app.use(helmet());
 
+  const frontendUrl = process.env.FRONTEND_URL?.replace(/\/$/, '');
+
   app.enableCors({
-    origin: process.env.FRONTEND_URL?.split(',') || ['http://localhost:3000'],
+    origin: frontendUrl?.split(',') || ['http://localhost:3000'],
     credentials: true,
   });
 

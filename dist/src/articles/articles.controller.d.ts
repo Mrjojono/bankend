@@ -4,10 +4,6 @@ export declare class ArticlesController {
     private service;
     constructor(service: ArticlesService);
     list(q?: string, category?: string): import("@prisma/client").Prisma.PrismaPromise<{
-        id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        tags: string[];
         image: string;
         category: string;
         slug: string;
@@ -15,18 +11,18 @@ export declare class ArticlesController {
         excerpt: string;
         publishedAt: Date;
         readingTime: number;
-        featured: boolean;
+        tags: string[];
         authorName: string;
         authorRole: string;
         authorAvatar: string | null;
         content: import("@prisma/client/runtime/client").JsonValue;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        featured: boolean;
     }[]>;
     categories(): Promise<string[]>;
     get(id: string): import("@prisma/client").Prisma.Prisma__ArticleClient<{
-        id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        tags: string[];
         image: string;
         category: string;
         slug: string;
@@ -34,17 +30,17 @@ export declare class ArticlesController {
         excerpt: string;
         publishedAt: Date;
         readingTime: number;
-        featured: boolean;
+        tags: string[];
         authorName: string;
         authorRole: string;
         authorAvatar: string | null;
         content: import("@prisma/client/runtime/client").JsonValue;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        featured: boolean;
     } | null, null, import("@prisma/client/runtime/client").DefaultArgs, import("@prisma/client").Prisma.PrismaClientOptions>;
     create(body: CreateArticleDto): import("@prisma/client").Prisma.Prisma__ArticleClient<{
-        id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        tags: string[];
         image: string;
         category: string;
         slug: string;
@@ -52,17 +48,17 @@ export declare class ArticlesController {
         excerpt: string;
         publishedAt: Date;
         readingTime: number;
-        featured: boolean;
+        tags: string[];
         authorName: string;
         authorRole: string;
         authorAvatar: string | null;
         content: import("@prisma/client/runtime/client").JsonValue;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        featured: boolean;
     }, never, import("@prisma/client/runtime/client").DefaultArgs, import("@prisma/client").Prisma.PrismaClientOptions>;
     update(id: string, body: UpdateArticleDto): import("@prisma/client").Prisma.Prisma__ArticleClient<{
-        id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        tags: string[];
         image: string;
         category: string;
         slug: string;
@@ -70,17 +66,17 @@ export declare class ArticlesController {
         excerpt: string;
         publishedAt: Date;
         readingTime: number;
-        featured: boolean;
+        tags: string[];
         authorName: string;
         authorRole: string;
         authorAvatar: string | null;
         content: import("@prisma/client/runtime/client").JsonValue;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        featured: boolean;
     }, never, import("@prisma/client/runtime/client").DefaultArgs, import("@prisma/client").Prisma.PrismaClientOptions>;
     remove(id: string): import("@prisma/client").Prisma.Prisma__ArticleClient<{
-        id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        tags: string[];
         image: string;
         category: string;
         slug: string;
@@ -88,10 +84,14 @@ export declare class ArticlesController {
         excerpt: string;
         publishedAt: Date;
         readingTime: number;
-        featured: boolean;
+        tags: string[];
         authorName: string;
         authorRole: string;
         authorAvatar: string | null;
         content: import("@prisma/client/runtime/client").JsonValue;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        featured: boolean;
     }, never, import("@prisma/client/runtime/client").DefaultArgs, import("@prisma/client").Prisma.PrismaClientOptions>;
 }
